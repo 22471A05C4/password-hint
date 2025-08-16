@@ -1,0 +1,143 @@
+ <!--Synchronous Code:
+Executes line-by-line, blocking the next line until the current one finishes.
+
+Slower for tasks that take time (like API calls), because it waits
+
+
+Asynchronous Code:
+Doesn’t block execution.
+
+Uses mechanisms like callbacks, promises, or async/await to handle tasks that take time without freezing the main thread.
+
+-->
+
+<!--Callback function  saturday-->
+<!-- small program
+            console.log("start")
+            setTimeout(function(){
+              console.log("callback after 2 seconds");
+    
+            },2000);
+            console.log("End")
+
+big program
+
+console.log("start")
+setTimeout(() => {
+    console.log("1st step done");
+    setTimeout(() =>{
+        console.log("2nd step done");
+        setTimeout(() =>{
+          console.log("3nd step done");
+            setTimeout(() =>{
+               console.log("4th step done")
+            },1000);
+        },2000)
+    },3000)
+},4000)
+console.log("End") -->
+
+
+
+<!-- what is promise?
+A promise is a javascript object that represents the eventual compeletion (or failure ) of an asynchronous operations.it has 3 states
+pending-initial stae,neitherfulfilled nor rejected 
+reject-operation failed
+fulfilled-operation completed succesfully
+
+
+syntax:
+
+const promise=new promise((resolve,reject)=>{
+//async task
+if(condition){
+//resolve("succes")
+}
+else {
+  reject("Error")
+}   
+  -->
+
+
+
+
+<!-- synchronous using promises
+
+   const checkAge=new Promise((resolve,reject)=>
+{
+    const age=20
+    if(age>=18){
+        resolve("acess granted")
+    }
+    else{
+        reject("acess denied")
+    }
+})
+checkAge
+.then((message)=>{
+    console.log(message);
+})
+.catch((error)=>{
+    console.log(error);
+});
+-->
+
+
+
+<!-- asynchronous promises-->
+ <!--
+function fetchData(){
+    return new Promise((resolve,reject)=>{
+        setTimeout(()=>{
+            const sucess=true;
+            if(sucess){
+                resolve("Data Fetched ");
+            }
+                else{
+                    reject("Failed to fetched data")
+                }
+            
+        },2000)
+    })
+}
+fetchData()
+.then((data)=>console.log(data))
+.catch((data)=>console.log(data))
+
+
+-->
+
+
+
+<!--
+| Feature     | Callback                       | Callback Hell                               |
+| ----------- | ------------------------------ | ------------------------------------------- |
+| Definition  | A function passed to another   | Excessive nested callbacks                  |
+| Readability | Simple and clear               | Hard to read and maintain                   |
+| Example Use | One async task with a callback | Chained async tasks with many callbacks     |
+| Solution    | Use when simple                | Use **Promises** or **async/await** instead |
+
+
+
+-->
+
+
+
+
+
+   
+
+
+
+<!-- callbacks,promises,promises.all,promise chaining,async,await-->
+
+
+
+
+
+
+
+
+
+
+        
